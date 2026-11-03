@@ -4,8 +4,8 @@
 	<meta charset=utf-8>
 	<meta name=viewport content="width=device-width, initial-scale=1.0">
 	<title>Jeanine: a 2d text editor proof of concept</title>
-	<link rel=stylesheet href=default.css?v10 type=text/css>
-	<link rel=stylesheet href=imagestuff.css type=text/css>
+	<link rel=stylesheet href=s/default.css?0 type=text/css>
+	<link rel=stylesheet href=s/imagestuff.css type=text/css>
 </head>
 <body>
 	<nav>
@@ -47,7 +47,7 @@
 				<li>Single-use functions and helpers can be moved to the side, uncluttering the more important parts of files
 			</ul>
 			<p class=img>
-				<img src=blog005/jeanine.gif alt="">
+				<img src=s/blog005/jeanine.gif alt="">
 			<p>
 				Check out <a href=#relatedwork>related work</a>
 		</div>
@@ -85,7 +85,7 @@
 				I think this idea struck me at 2019/2020, probably while looking at the
 				graph representation of disassembled code in IDA (The Interactive Disassembler).
 			<p class=img>
-				<img src=blog005/idagraph.png alt="IDA with graph view of a piece of disassembled code">
+				<img src=s/blog005/idagraph.png alt="IDA with graph view of a piece of disassembled code">
 			<p>
 				One of the main thoughts I had was that I wanted to shove functions to the side.
 				People always say you have to split up code and functions should be short, but
@@ -154,7 +154,7 @@ Search: / n N *</pre>
 							mode; red while in normal mode and green while in insert mode. So of course I had to
 							have that here too.
 						<p class=img>
-							<img src=blog005/vim.gif alt="vim keybinds demo">
+							<img src=s/blog005/vim.gif alt="vim keybinds demo">
 						<p>
 							This is by no means an exhaustive implementation of vim keybindings, but it has the
 							essentials (meaning the things I use the most, though not even all of that).
@@ -177,7 +177,7 @@ Search: / n N *</pre>
 							block. Secondary links can be added from any block to any block
 						</summary>
 						<p class=img>
-							<img src=blog005/split.gif alt="split demo">
+							<img src=s/blog005/split.gif alt="split demo">
 						<p>
 							Splitting into blocks can be done by engaging visual line mode (<kbd>ctrl-v</kbd>),
 							optionally expanding it (by going down/up with <kbd>j</kbd>/<kbd>k</kbd>, <kbd>o</kbd>
@@ -218,7 +218,7 @@ Search: / n N *</pre>
 							Zooming and panning
 						</summary>
 						<p class=img>
-							<img src=blog005/zoompan.gif alt="zooming and panning demo">
+							<img src=s/blog005/zoompan.gif alt="zooming and panning demo">
 						<p>
 							Zooming is done by scrolling the mousewheel while holding control.
 						<p>
@@ -237,7 +237,7 @@ Search: / n N *</pre>
 							Jumping between linked blocks when moving the caret past a boundary
 						</summary>
 						<p class=img>
-							<img src=blog005/jumpboundaries.gif alt="jumping between boundaries demo">
+							<img src=s/blog005/jumpboundaries.gif alt="jumping between boundaries demo">
 						<hr>
 					</details>
 				<li>
@@ -246,7 +246,7 @@ Search: / n N *</pre>
 							Switching between raw mode and 2d mode
 						</summary>
 						<p class=img>
-							<img src=blog005/raw.gif alt="raw command demo">
+							<img src=s/blog005/raw.gif alt="raw command demo">
 						<p>
 							Raw mode can be toggled by the <code>:raw</code> command. Raw mode shows the
 							contents without parsing Jeanine comments and shows all content in one block.
@@ -260,7 +260,7 @@ Search: / n N *</pre>
 							Simple settings like font settings and colorscheme with some predefined schemes
 						</summary>
 						<p class=img>
-							<img src=blog005/prefs.gif alt="prefs demo">
+							<img src=s/blog005/prefs.gif alt="prefs demo">
 						<p>
 							<code>:prefs</code> will open the preferences editor. It shows some instructions,
 							some line-commands and the preferences contents itself. The line-commands are just
@@ -273,7 +273,7 @@ Search: / n N *</pre>
 							environment variable. If this variable is not present, a warning will be shown first
 							before the preferences editor is shown.
 						<p class=img>
-							<img src=blog005/prefsnoenv.gif alt="prefs demo (no env variable)">
+							<img src=s/blog005/prefsnoenv.gif alt="prefs demo (no env variable)">
 						<hr>
 					</details>
 				<li>
@@ -282,7 +282,7 @@ Search: / n N *</pre>
 							Font picker
 						</summary>
 						<p class=img>
-							<img src=blog005/font.gif alt="font demo">
+							<img src=s/blog005/font.gif alt="font demo">
 						<p>
 							<code>:font</code> will open the font picker. it will show panels that are prefilled
 							with a list of fonts, list of font sizes, list of flags. They can be double-clicked
@@ -303,7 +303,7 @@ Search: / n N *</pre>
 							(no other syntax highlighting at all, but I'm used to that so I don't mind)
 						</summary>
 						<p class=img>
-							<img src=blog005/comments.png alt="comments demo">
+							<img src=s/blog005/comments.png alt="comments demo">
 						<p>
 							Very naive meaning: block comment state does not go beyond block boundaries, and it
 							is not checked if comment tokes are inside strings or not.
@@ -315,7 +315,7 @@ Search: / n N *</pre>
 							Simple search
 						</summary>
 						<p class=img>
-							<img src=blog005/search.gif alt="search demo">
+							<img src=s/blog005/search.gif alt="search demo">
 						<p>
 							Search mode can be engaged by pressing <kbd>/</kbd>. Afterwards, <kbd>n</kbd> and
 							<kbd>N</kbd> can be used to find the next/previous occurrence.
@@ -331,7 +331,7 @@ Search: / n N *</pre>
 							Trailing whitespace highlighting
 						</summary>
 						<p class=img>
-							<img src=blog005/trailingws.gif alt="trailing whitespace demo">
+							<img src=s/blog005/trailingws.gif alt="trailing whitespace demo">
 						<p>
 							Trailing whitespace will be highlighted in a customizable color, except if it
 							is on the current line and the current mode is insert mode.
@@ -598,7 +598,7 @@ Examples:
 				Check out the image below and I think you get the idea.
 			</ul>
 			<p class=img>
-				<img src=blog005/verticalblocks.png alt="lots of vertical blocks stacked">
+				<img src=s/blog005/verticalblocks.png alt="lots of vertical blocks stacked">
 			<p class=index>
 				<a href=#index>Index</a>
 		</div>
