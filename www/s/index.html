@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang=en>
+<title>very static subdirectory</title>
+<meta name=viewport content="width=device-width">
+<p>
+	well hello curious being
+<p>
+	this is the <code>s</code> directory which is short for <code>static</code>.
+	it is where static resources are put, like images and videos and stylesheets.
+<p>
+	everything in here is served with a <code>Cache-Control</code> header that includes
+	the <code>immutable</code> directive and a long <code>max-age</code> directive (two weeks or longer)
+	since <em>static</em> means they're not supposed to change.
+<p>
+	now, things <em>do</em> change (and especially stylesheets) but then the filename or url of that
+	resource is changed so it is ensured a fresh copy will be requested.
+<p>
+	the funny thing about that is that by making this index page (which very few people will probably ever
+	see, if you do then write me an email lol), it needs an override of those cache rules because the
+	index page is not an url that is changeable (well you can choose what filename is used as directory
+	index, but the usual usage is <em>not</em> specifying a resource in a directory) so it's not really
+	cache bustable if i decide to change the contents of it.
+<p>
+	luckily, the setup is actually that <em>every</em> resource on this domain get the agressive
+	<code>Cache-Control</code> header, except for all <code>html</code> resources, so i don't have
+	to add an explicit special rule just for this index page :)
+<p>
+	my university teacher used the name <code>assets</code> for this folder (and many others seem to do
+	this as well), but i found that name to be a bit too "hipster" i guess. or i just saw my colleage-students
+	start using the same name everywhere and i wanted to be stubborn as always.
