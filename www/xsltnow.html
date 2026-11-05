@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang=en>
+<head>
+	<meta charset=utf-8>
+	<meta name=viewport content="width=device-width, initial-scale=1.0">
+	<title>XSLT NOW</title>
+	<link rel=stylesheet href=s/imagestuff.css type=text/css>
+	<style>
+		html {
+			/*https://paulbourke.net/texturelibrary/displayimage.cgi?diamond/diamondtile2.jpg*/
+			background: #C1E1BC url('s/diamondtile2.jpg');
+		}
+		div {
+			width: 80ch;
+			margin: 3em auto;
+			border: 2px solid black;
+			background: #fff;
+			padding: 0 1em;
+		}
+	</style>
+</head>
+<body>
+	<div>
+		<h1>
+			XSLT NOW
+		</h1>
+		<p>
+			yeah
+		<p>
+			i think <a href=https://en.wikipedia.org/wiki/XSLT rel=noopener>XSLT</a> is cool.
+			i discovered it when tinkering with <a href=https://www.compuphase.com/pawn/ rel=noopener>PAWN</a> compiler flags.
+			including its <code>-r</code> option will make it write a report file, which is an XML file containing information
+			about the compiled script and members in it, along with their documentation comments. it also proved an XSLT document
+			that transforms the XML into an HTML document.
+		<p>
+			an example can be found here: <a href=https://basdon.github.io/documented-samp-pawn-api/main.xml>documented samp pawn api</a>. if everything goes right and your browser still supports xslt, you should see an html page.
+		<p>
+			UNFORTUNATELY, XSLT IS BEING REMOVED FROM BROWSERS
+		<p>
+			this makes me sad, i think it's a neat thing. you can have data in XML for all kinds of processing purposes,
+			but then also use the same XML document and transform it into anything you want like a visually appealing
+			HTML document! (without having to start from an HTML document that fetches XML and parses it to walk over elements
+			to transform them)
+		<p>
+			opening any xml document that refers to xslt prints this link in firefox' console:
+			<a href=https://github.com/mozilla/standards-positions/issues/1287 rel="noopener nofollow">https://github.com/mozilla/standards-positions/issues/1287</a> (at moment of writing, of course)
+		<blockquote style=font-style:italic>
+			The recent proposal from Google to remove XSLT from the HTML living specification has gathered overwhelmingly negative sentiment among regular users of the web.
+		</blockquote>
+		<p>
+			YEAH?
+		<p>
+			in chromium family browsers, it shows a huge red banner at the top telling that the page "relies on a feature
+			that will be removed from this browser very soon".
+		<p>
+			i'm tired and not sure what to write next here
+		<p>
+			<a href=https://dbushell.com/2026/11/03/xslt-rip/ rel=noopener>David Bushell's thoughts on XSLT's impending death</a>
+		<p>
+			<a href=https://xslt.rip/ rel=noopener>https://xslt.rip/</a>
+		<p>
+			<img src=s/btns/xsltnow.png alt="">
+		<p>
+			fun fact: while opening the previously linked xml+xslt page to look again at the url printed in firefox'
+			developer console, <a href=s/xslt-devconsole-crash.png>it crashed on me and it keeps crashing</a>. that's new.
+		<p>
+			fun fact 2: i keep writing xlst half of the time
+	</div>
+</body>
+</html>
