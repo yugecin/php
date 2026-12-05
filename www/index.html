@@ -28,39 +28,36 @@
 			text-shadow: 3px 0 0 #fff, 0 -3px 0 #fff, -3px 0 0 #fff, 0 3px 0 #fff, -4px -1px 0 red, 4px 1px 0 cyan;
 			color: black; /*big fat a11y violation yeah*/
 		}
-		div {
-			margin: 0 auto;
-			max-width: 40em;
-		}
 		a, a:visited {
 			color: #c1abff;
 		}
 		body {
-			padding-bottom: 1em;
+			margin: 0;
+			display: flex;
+			flex-direction: column;
+			gap: 3em;
+			min-height: 100vh;
 		}
 		footer {
 			text-align: center;
 			letter-spacing: 1ex;
-			color: #333;
+			color: #555;
 			font-style: italic;
-			position: absolute;
-			bottom: 0;
-			left: 0;
-			right: 0;
-			z-index: -1;
 		}
 	</style>
 </head>
 <body>
-	<p id=prologue>you find yourself in a strange place
-	<h1>VOID*</h1>
-	<div style=font-weight:bold>
-		<p>
-			dereference this pointer to:
-		<p>
-			<a rel=noopener href=https://robin.basdon.net>robin.basdon.net</a>:
-			my personal home page (if that's my homepage, what did i get this domain
-			for? who knows...)
+	<div style=flex-grow:1>
+		<p id=prologue>you find yourself in a strange place
+		<h1>VOID*</h1>
+		<div style="font-weight:bold;margin: 0 auto;max-width: 40em;">
+			<p>
+				dereference this pointer to:
+			<p>
+				<a rel=noopener href=https://robin.basdon.net>robin.basdon.net</a>:
+				my personal home page (if that's my homepage, what did i get this domain
+				for? who knows...)
+		</div>
 	</div>
 	<footer>
 		because isn't life basically a long pointer to the void?
