@@ -156,7 +156,10 @@
 			const x = (stars.clientWidth - w) / 2;
 			const qua = q(t, t * 1.4 + Math.sin(t / 3), Math.cos(t / 2));
 			strs.forEach((e) => {
-				if (Math.abs(mx - e.offsetLeft) < 15 && Math.abs(my - e.offsetTop) < 15) {
+				if (
+					Math.abs(mx - (e.offsetLeft + e.offsetWidth / 2)) < 15 &&
+					Math.abs(my - (e.offsetTop + e.offsetHeight / 2)) < 15
+				) {
 					e.strs_col = 0;
 				} else {
 					e.strs_col = Math.min(1, e.strs_col + (ts - tsl) * .0003);
