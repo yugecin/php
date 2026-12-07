@@ -67,7 +67,7 @@
 	<div id=stars aria-hidden=true></div>
 	<div style=flex-grow:1>
 		<p id=prologue>you find yourself in a strange place
-		<h1 id=h1>VOID*</h1>
+		<h1 id=h1><span id=h1text>VOID*</span></h1>
 		<div style="font-weight:bold;margin: 0 auto;max-width: 40em;">
 			<p>
 				dereference this pointer to:
@@ -150,8 +150,8 @@
 				tss = ts;
 			}
 			const t = (ts - tss) / 1000;
-			const w = h1.clientWidth;
-			const h = h1.clientWidth / 640 * 448;
+			const w = h1text.offsetWidth * 3;
+			const h = w * .9 / 640 * 448;
 			const y = h1.offsetTop + h1.clientHeight / 2 - h / 2;
 			const x = (stars.clientWidth - w) / 2;
 			const qua = q(t, t * 1.4 + Math.sin(t / 3), Math.cos(t / 2));
