@@ -45,12 +45,27 @@
 			color: #555;
 			font-style: italic;
 		}
+		#stars {
+			pointer-events: none;
+			position: absolute;
+			height: 100vh;
+			width: 100vw;
+			overflow: hidden;
+			color: #555;
+			z-index: -1;
+		}
+		#stars>span {
+			margin-left: -.5ex;
+			margin-top: -.5ex;
+			position: absolute;
+		}
 	</style>
 </head>
 <body>
+	<div id=stars aria-hidden=true></div>
 	<div style=flex-grow:1>
 		<p id=prologue>you find yourself in a strange place
-		<h1>VOID*</h1>
+		<h1 id=h1>VOID*</h1>
 		<div style="font-weight:bold;margin: 0 auto;max-width: 40em;">
 			<p>
 				dereference this pointer to:
@@ -63,5 +78,86 @@
 	<footer>
 		because isn't life basically a long pointer to the void?
 	</footer>
+	<script>
+		const strs = [];
+		const n = 4;
+		const s = 15, s2 = s / 2;
+		for (let x = 0; x < n; x++) {
+			for (let y = 0; y < n; y++) {
+				for (let z = 0; z < n; z++) {
+					const e = document.createElement('span');
+					e.innerText = '*';
+					e.strs_pos = { x: x / (n - 1) * s - s2, y: y / (n - 1) * s - s2, z: z / (n - 1) * s - s2 };
+					e.strs_prj = {};
+					stars.appendChild(e);
+					strs.push(e);
+				}
+			}
+		}
+		const q = (p, r, y) => {
+			const cy = Math.cos(y * .5),
+			      sy = Math.sin(y * .5),
+			      cr = Math.cos(r * .5),
+			      sr = Math.sin(r * .5),
+			      cp = Math.cos(p * .5),
+			      sp = Math.sin(p * .5);
+
+			return {
+				w: cy * cr * cp + sy * sr * sp,
+				x: cy * sr * cp - sy * cr * sp,
+				y: cy * cr * sp + sy * sr * cp,
+				z: sy * cr * cp - cy * sr * sp,
+			};
+		}
+		const rot = (i, o, q) => {
+			const n1 = q.x * 2,
+			      n2 = q.y * 2,
+			      n3 = q.z * 2,
+			      n4 = q.x * n1,
+			      n5 = q.y * n2,
+			      n6 = q.z * n3,
+			      n7 = q.x * n2,
+			      n8 = q.x * n3,
+			      n9 = q.y * n3,
+			      n10 = q.w * n1,
+			      n11 = q.w * n2,
+			      n12 = q.w * n3;
+
+			o.x = (1 - (n5 + n6)) * i.x + (n7 - n12) * i.y + (n8 + n11) * i.z;
+			o.y = (n7 + n12) * i.x + (1 - (n4 + n6)) * i.y + (n9 - n10) * i.z;
+			o.z = (n8 - n11) * i.x + (n9 + n10) * i.y + (1 - (n4 + n5)) * i.z;
+		}
+		const proj = (i, o) => {
+			o.x = 49.99996 + i.y * .5 + i.x * .714074;
+			o.y = 176.946487 + i.z * -1.269465 + i.y * .5;
+			const z = 100 + i.y;
+			const f = z == 0 ? -1 : 1 / z;
+			o.x *= f;
+			o.y *= f;
+		};
+		let tss;
+		const tmp = { x: 0, y: 0, z: 0 };
+		const strs_frame = (ts) => {
+			if (tss === undefined) {
+				tss = ts;
+			}
+			const t = (ts - tss) / 1000;
+			const w = h1.clientWidth;
+			const h = h1.clientWidth / 640 * 448;
+			const y = h1.offsetTop + h1.clientHeight / 2 - h / 2;
+			const x = (stars.clientWidth - w) / 2;
+			const qua = q(t, t * 1.4, 0);
+			strs.forEach((e) => {
+				rot(e.strs_pos, tmp, qua);
+				tmp.z += 100;
+				e.style.fontSize = `${22 - tmp.y / s * 16}px`;
+				proj(tmp, e.strs_prj);
+				e.style.top = `${y + e.strs_prj.y * h}px`;
+				e.style.left = `${x + e.strs_prj.x * w}px`;
+			});
+			requestAnimationFrame(strs_frame);
+		};
+		requestAnimationFrame(strs_frame)
+	</script>
 </body>
 </html>
