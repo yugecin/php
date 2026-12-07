@@ -58,6 +58,8 @@
 			margin-left: -.5ex;
 			margin-top: -.5ex;
 			position: absolute;
+			color: hsl(0deg 0% 30%);
+			font-weight: bold;
 		}
 	</style>
 </head>
@@ -82,6 +84,11 @@
 		const strs = [];
 		const n = 4;
 		const s = 15, s2 = s / 2;
+		let mx, my;
+		document.onmousemove = (e) => {
+			mx = e.clientX;
+			my = e.clientY;
+		};
 		for (let x = 0; x < n; x++) {
 			for (let y = 0; y < n; y++) {
 				for (let z = 0; z < n; z++) {
@@ -89,6 +96,7 @@
 					e.innerText = '*';
 					e.strs_pos = { x: x / (n - 1) * s - s2, y: y / (n - 1) * s - s2, z: z / (n - 1) * s - s2 };
 					e.strs_prj = {};
+					e.strs_col = 1;
 					stars.appendChild(e);
 					strs.push(e);
 				}
@@ -135,7 +143,7 @@
 			o.x *= f;
 			o.y *= f;
 		};
-		let tss;
+		let tss, tsl;
 		const tmp = { x: 0, y: 0, z: 0 };
 		const strs_frame = (ts) => {
 			if (tss === undefined) {
@@ -148,13 +156,22 @@
 			const x = (stars.clientWidth - w) / 2;
 			const qua = q(t, t * 1.4, 0);
 			strs.forEach((e) => {
+				if (Math.abs(mx - e.offsetLeft) < 15 && Math.abs(my - e.offsetTop) < 15) {
+					e.strs_col = 0;
+				} else {
+					e.strs_col = Math.min(1, e.strs_col + (ts - tsl) * .0003);
+				}
+			});
+			strs.forEach((e) => {
 				rot(e.strs_pos, tmp, qua);
 				tmp.z += 100;
-				e.style.fontSize = `${22 - tmp.y / s * 16}px`;
+				e.style.fontSize = `${32 - tmp.y / s2 * 6}px`;
 				proj(tmp, e.strs_prj);
 				e.style.top = `${y + e.strs_prj.y * h}px`;
 				e.style.left = `${x + e.strs_prj.x * w}px`;
+				e.style.color = `hsl(${e.strs_col * 360}deg ${100 - e.strs_col * 100}% 30%)`;
 			});
+			tsl = ts;
 			requestAnimationFrame(strs_frame);
 		};
 		requestAnimationFrame(strs_frame)
