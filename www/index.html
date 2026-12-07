@@ -162,10 +162,11 @@
 					e.strs_col = Math.min(1, e.strs_col + (ts - tsl) * .0003);
 				}
 			});
+			const fw = 12 + Math.round(h1text.offsetWidth / 30);
 			strs.forEach((e) => {
 				rot(e.strs_pos, tmp, qua);
 				tmp.z += 100;
-				e.style.fontSize = `calc(2vw - ${tmp.y / s2 * 12}px`;
+				e.style.fontSize = `calc(${fw}px - ${tmp.y / s2 * 10}px`;
 				proj(tmp, e.strs_prj);
 				e.style.top = `${y + e.strs_prj.y * h}px`;
 				e.style.left = `${x + e.strs_prj.x * w}px`;
