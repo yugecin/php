@@ -11,12 +11,11 @@
 		visibility: hidden;
 	}
 	#stars {
-		pointer-events: none;
 		position: absolute;
-		top: 0;
-		right: 0;
-		bottom: 0;
-		left: 0;
+		top: 20px;
+		left: 20px;
+		width: 88px;
+		height: 31px;
 		overflow: hidden;
 		color: #555;
 		z-index: -1;
@@ -31,6 +30,7 @@
 </style>
 <div id=stars></div>
 <h1 id=h1><span id=h1text>VOID*</span></h1>
+<button onclick=yeah()>yeah</button>
 <script>
 	const strs = [];
 	const n = 4;
@@ -93,7 +93,7 @@
 	const tmp = { x: 0, y: 0, z: 0 };
 	const colors = {};
 	const coloring_time = 2500;
-	const period = 6283;
+	const period = 5000;
 	for (let i = 0; i < 30; i++) {
 		while (true) {
 			const idx = Math.floor(Math.random() * strs.length);
@@ -118,12 +118,14 @@
 		const quat = q(t1000, t1000 * 2, 0);
 		const fw = 12 + Math.round(h1text.offsetWidth / 30);
 		strs.forEach((e, idx) => {
-			rot(e.strs_pos, tmp, quat);
-			tmp.z += 100;
-			e.style.fontSize = `calc(${fw}px - ${tmp.y / s2 * 10}px`;
-			proj(tmp, e.strs_prj);
-			e.style.top = `${y + e.strs_prj.y * h}px`;
-			e.style.left = `${x + e.strs_prj.x * w}px`;
+			//rot(e.strs_pos, tmp, quat);
+			//tmp.z += 100;
+			//proj(tmp, e.strs_prj);
+			//e.style.top = `${y + e.strs_prj.y * h}px`;
+			//e.style.left = `${x + e.strs_prj.x * w}px`;
+			e.style.fontSize = `10px`;
+			e.style.top = `${Math.floor(idx / 16) * 10 + 4}px`;
+			e.style.left = `${(idx % 16) * 11 + 6}px`;
 			let col = 1;
 			if (idx in colors) {
 				const { start, end } = colors[idx];
@@ -139,10 +141,20 @@
 					}
 				}
 			}
-			e.style.color = `hsl(${col * 360}deg ${100 - col * 100}% 30%)`;
+			e.style.color = `hsl(${col * 360}deg ${100 - col * 100}% 50%)`;
 		});
 		tsl = ts;
-		requestAnimationFrame(strs_frame);
 	};
-	requestAnimationFrame(strs_frame)
+	/*
+	const animated = (ts) => {
+		strs_frame(ts);
+		requestAnimationFrame(animated);
+	}
+	requestAnimationFrame(animated)
+	*/
+	let yeahtime = 0;
+	const yeah = () => {
+		strs_frame(yeahtime);
+		yeahtime += 100;
+	}
 </script>
