@@ -45,15 +45,29 @@
 		label {
 			cursor: pointer;
 		}
-		label img {
+		label {
 			display: block;
-			margin: 1em auto;
+			margin: 1em 0;
+			text-align: center;
+		}
+		figure {
+			display: inline-block;
+		}
+		figcaption {
+			margin: 0 auto;
+			background: #eee;
+			text-align: center;
+			max-width: 80ch;
+			padding: 2px 4px;
 			border: 2px solid black;
 		}
-		input + img {
+		img {
+			border: 2px solid black;
+		}
+		input + figure img {
 			max-width: 300px;
 		}
-		input:checked + img {
+		input:checked + figure img {
 			max-width: unset;
 		}
 	</style>
@@ -109,27 +123,33 @@
 
 	<label>
 		<input type=checkbox hidden=hidden>
-		<img
-			src=printer.jpg
-			alt="the receipt printer mounted on a small wooden plank with a raspberry pi and power brick and power strip, hanging from the ceiling of a tent, printing an endless stream of the same content that you can see on this page"
-			title="the receipt printer mounted on a small wooden plank with a raspberry pi and power brick and power strip, hanging from the ceiling of a tent, printing an endless stream of the same content that you can see on this page"
-		>
+		<figure>
+			<img
+				src=printer.jpg
+				alt="the receipt printer mounted on a small wooden plank with a raspberry pi and power brick and power strip, hanging from the ceiling of a tent, printing an endless stream of the same content that you can see on this page"
+			>
+			<figcaption>the installation hanging in the NullSector cybar tent at EMF2026</figcaption>
+		</figure>
 	</label>
 	<label>
 		<input type=checkbox hidden=hidden>
-		<img
-			src=reading.jpg
-			alt="me and a friend and a stranger, reading some pages while the endless stream of output comes down in the background, descending onto a pile of paper"
-			title="me and a friend and a stranger, reading some pages while the endless stream of output comes down in the background, descending onto a pile of paper"
-		>
+		<figure>
+			<img
+				src=reading.jpg
+				alt="a friend and a stranger and me, reading some pages while the endless stream of output comes down in the background, descending onto a pile of paper"
+			>
+			<figcaption>a friend and a stranger and me, being enchanted by the receipts</figcaption>
+		</figure>
 	</label>
 	<label>
 		<input type=checkbox hidden=hidden>
-		<img
-			src=projectsheet.jpg
-			alt="explanation sheet next to the art installation, with text: A generative receipt printer installation of dyke sex and ennui. A dyke falls in and out of endless half-hearted relationships, as someone explores a garden stranging itself. Take what you want and leave."
-			title="explanation sheet next to the art installation, with text: A generative receipt printer installation of dyke sex and ennui. A dyke falls in and out of endless half-hearted relationships, as someone explores a garden stranging itself. Take what you want and leave."
-		>
+		<figure>
+			<img
+				src=projectsheet.jpg
+				alt="explanation sheet next to the art installation, with text: A generative receipt printer installation of dyke sex and ennui. A dyke falls in and out of endless half-hearted relationships, as someone explores a garden stranging itself. Take what you want and leave."
+			>
+			<figcaption>explanation sheet</figcaption>
+		</figure>
 	</label>
 </body>
 </html>
