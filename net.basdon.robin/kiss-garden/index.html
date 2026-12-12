@@ -12,7 +12,7 @@
 			background: #c1e1bc url('grassandconcrete.jpg'); /*https://paulbourke.net/texturelibrary/displayimage.cgi?grass/grassandconcrete.jpg*/
 			font-family: serif; /*this is default i think, but let's be explicit*/
 		}
-		body > div {
+		div.block-o-text {
 			width: 80ch;
 			margin: 3em auto;
 			border: 2px solid black;
@@ -42,21 +42,23 @@
 			box-shadow: 1px 1px 2px #0003;
 			transform: rotate(attr(data-rot deg, -2deg));
 		}
+		div.img {
+			text-align: center;
+			margin: 3em 0;
+		}
 		label {
 			cursor: pointer;
 		}
 		label {
-			display: block;
-			margin: 1em 0;
-			text-align: center;
+			display: inline-block;
 		}
 		figure {
 			display: inline-block;
+			margin: 0;
 		}
 		figcaption {
 			margin: 0 auto;
 			background: #eee;
-			text-align: center;
 			max-width: 80ch;
 			padding: 2px 4px;
 			border: 2px solid black;
@@ -73,7 +75,7 @@
 	</style>
 </head>
 <body>
-	<div>
+	<div class=block-o-text>
 		<h1>KISS GARDEN</h1>
 		<blockquote cite=https://worldenddisk.com/projects/kiss-garden/>
 			<em>
@@ -114,52 +116,60 @@
 			BUT WHO PUT THE MUSHROOM HERE
 	</section>
 
-	<p style=clear:both>
+	<div style=clear:both></div>
 
-	<div>
+	<div class=block-o-text>
 		<p>
 			extra pictures. click to enlarge.
 	</div>
 
-	<label>
-		<input type=checkbox hidden=hidden>
-		<figure>
-			<img
-				src=printer.jpg
-				alt="the receipt printer mounted on a small wooden plank with a raspberry pi and power brick and power strip, hanging from the ceiling of a tent, printing an endless stream of the same content that you can see on this page"
-			>
-			<figcaption>the installation hanging in the NullSector cybar tent at EMF2026</figcaption>
-		</figure>
-	</label>
-	<label>
-		<input type=checkbox hidden=hidden>
-		<figure>
-			<img
-				src=reading.jpg
-				alt="a friend and a stranger and me, reading some pages while the endless stream of output comes down in the background, descending onto a pile of paper"
-			>
-			<figcaption>a friend and a stranger and me, being enchanted by the receipts</figcaption>
-		</figure>
-	</label>
-	<label>
-		<input type=checkbox hidden=hidden>
-		<figure>
-			<img
-				src=projectsheet.jpg
-				alt="explanation sheet next to the art installation, with text: A generative receipt printer installation of dyke sex and ennui. A dyke falls in and out of endless half-hearted relationships, as someone explores a garden stranging itself. Take what you want and leave."
-			>
-			<figcaption>explanation sheet</figcaption>
-		</figure>
-	</label>
-	<label>
-		<input type=checkbox hidden=hidden>
-		<figure>
-			<img
-				src=deco.jpg
-				alt="a ripped off section hanging on a display cabinet"
-			>
-			<figcaption>i was serious when i said i use it as home decoration</figcaption>
-		</figure>
-	</label>
+	<div class=img>
+		<label>
+			<input type=checkbox hidden=hidden>
+			<figure>
+				<img
+					src=printer.jpg
+					alt="the receipt printer mounted on a small wooden plank with a raspberry pi and power brick and power strip, hanging from the ceiling of a tent, printing an endless stream of the same content that you can see on this page"
+				>
+				<figcaption>the installation hanging in the NullSector cybar tent at EMF2026</figcaption>
+			</figure>
+		</label>
+	</div>
+	<div class=img>
+		<label>
+			<input type=checkbox hidden=hidden>
+			<figure>
+				<img
+					src=reading.jpg
+					alt="a friend and a stranger and me, reading some pages while the endless stream of output comes down in the background, descending onto a pile of paper"
+				>
+				<figcaption>a friend and a stranger and me, being enchanted by the receipts</figcaption>
+			</figure>
+		</label>
+	</div>
+	<div class=img>
+		<label>
+			<input type=checkbox hidden=hidden>
+			<figure>
+				<img
+					src=projectsheet.jpg
+					alt="explanation sheet next to the art installation, with text: A generative receipt printer installation of dyke sex and ennui. A dyke falls in and out of endless half-hearted relationships, as someone explores a garden stranging itself. Take what you want and leave."
+				>
+				<figcaption>explanation sheet</figcaption>
+			</figure>
+		</label>
+	</div>
+	<div class=img>
+		<label>
+			<input type=checkbox hidden=hidden>
+			<figure>
+				<img
+					src=deco.jpg
+					alt="a ripped off section hanging on a display cabinet"
+				>
+				<figcaption>i was serious when i said i use it as home decoration</figcaption>
+			</figure>
+		</label>
+	</div>
 </body>
 </html>
