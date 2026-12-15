@@ -20,28 +20,82 @@
 			padding: 0 1em;
 		}
 		section {
-			width: 20ch;
+			min-width: 20ch;
 			background: #fff;
-			padding: 8px 5px;
+			padding: 14px;
 			margin: 20px;
 			box-shadow: 0 0 6px black;
 			position: relative;
 			display: inline-block;
 		}
-		section p {
-			margin: 0;
-		}
 		section .tape {
 			position: absolute;
-			top: -10px;
+			top: -15px;
 			left: 50%;
-			height: 20px;
-			width: 60px;
-			margin-left: -30px;
+			height: 30px;
+			width: 120px;
+			margin-left: -60px;
 			background: #fffbdbdd;
 			box-shadow: 1px 1px 2px #0003;
 			transform: rotate(attr(data-rot deg, -2deg));
+			z-index: 99;
 		}
+		@font-face {
+			font-family: ApricotXenC;
+			src: url(Web437_ApricotXenC.woff) format('woff');
+			font-weight: normal;
+			font-style: normal;
+		}
+		@font-face {
+			font-family: MBytePC230CGA-2y;
+			src: url(Web437_MBytePC230_CGA-2y.woff) format('woff');
+			font-weight: normal;
+			font-style: normal;
+		}
+		section p {
+			margin: 0;
+			font-family: ApricotXenC;
+			font-size: 14px;
+			line-height: 1em;
+		}
+		section p.bold {
+			font-weight: bold;
+		}
+		section span.inv {
+			background: black;
+			color: white;
+		}
+		section p.herb {
+			font-family: MBytePC230CGA-2y;
+			font-size: 16px;
+			margin: .08em 0;
+		}
+		section p.herb > span {
+			display: inline-block;
+			transform-origin: top left;
+		}
+		section p.herb.f20 { font-size: 20px }
+		section p.herb.f24 { font-size: 24px }
+		section p.herb.f30 { font-size: 30px }
+		section p.herb.f36 { font-size: 36px }
+		section p.herb.f42 { font-size: 42px }
+		section p.herb.f48 { font-size: 48px }
+		section p.herb.f56 { font-size: 56px }
+		section p.herb.\31 05 > span { transform: scale(1, .5) }
+		section p.herb.\31 125 > span { transform: scale(1, 1.25) }
+		section p.herb.\31 15 > span { transform: scale(1, 1.5) }
+		section p.herb.\31 251 > span { transform: scale(1.25, 1) }
+		section p.herb.\31 51 > span { transform: scale(1.5, 1) }
+		section p.herb.\31 5175 > span { transform: scale(1.5, 1.75) }
+		section p.herb.\32 1 > span { transform: scale(2, 1) }
+		section p.herb.\32 751 > span { transform: scale(2.75, 1) }
+		section p.herb.\32 175 > span { transform: scale(2, 1.75) }
+		/*scaling transform is only visual while the taken space stays the same,
+		so we need to explicitely set the height*/
+		section p.h1 { height: 1em; }
+		section p.h15 { height: 1.5em; }
+		section p.h3 { height: 3em; }
+		section p.h35 { height: 3.5em; }
 		div.img {
 			text-align: center;
 			margin: 3em 0;
@@ -95,10 +149,153 @@
 	<div style=display:flex;flex-wrap:wrap;align-items:start;justify-content:center>
 		<section>
 			<div class=tape data-rot=-2></div>
+			<p class="herb 2175 h35 bold">
+				<span>
+					THERE ARE TOO<br>
+					MANY MUSHROOMS
+				</span>
 			<p>
-				BUT WHO PUT THE MUSHROOM HERE
-				BUT WHO PUT THE MUSHROOM HERE
-				BUT WHO PUT THE MUSHROOM HERE
+				i got a message from Emilia<br>
+				i went to hers<br>
+				i was really horny<br>
+				she pushed me up against the wall<br>
+				i got on top of her<br>
+				she fucked me for a bit<br>
+				she came right away<br>
+				it was alright<br>
+				i didn't stay
+			<p class="herb 15175 h35">
+				<span>
+					THERE ARE TOO MANY<br>
+					HERBS
+				</span>
+			<p>
+				i got a message from Taylor<br>
+				i went round to their flat<br>
+				they got on top of me<br>
+				i topped them for a while<br>
+				i had fun<br>
+				i didn't stay
+			<p class="herb 115 h15 f30">
+				<span>
+					YOU EXAMINE A MUSHROOM
+				</span>
+			<p>
+				i matched with Lily on hinge but we never<br>
+				messaged
+			<p class="herb 105 h1 f36 bold">
+				<span>
+					THE MUSHROOM IS<br>
+					OVERWHELMING
+				</span>
+			<p>
+				i met Thea at some club but i never got their<br>
+				number
+			<p class="herb 105 h1 f36 bold">
+				<span>
+					WHY THE<br>
+					MUSHROOMS
+				</span>
+			<p class="herb 151 f42">
+				<span>
+					BUT I<br>
+					DESPISE THE<br>
+					MUSHROOM
+				</span>
+			<p>
+				Taylor messages me but i'm not really<br>
+				interested anymore<br>
+				i ghost them
+			<p class="herb 21 h3 f20 bold">
+				<span>
+					I CANNOT LIVE<br>
+					WITH THE<br>
+					MUSHROOM
+				</span>
+			<p class="herb 115 h3 f20">
+				<span>
+					AND I'M SICK OF THE<br>
+					MUSHROOM
+				</span>
+			<p>
+				i met Kiera at a dyke night but i never got<br>
+				her number
+			<p class="herb 21 f24">
+				<span>
+					I DO NOT NEED<br>
+					THE MUSHROOM
+				</span>
+			<p>
+				Jessica messages me but i'm not really<br>
+				interested anymore<br>
+				i leave her on read
+			<p class="herb 2751 h3 f24">
+				<span>
+					YOU LEAVE<br>
+					THE<br>
+					MUSHROOM
+				</span>
+			<p class="herb 151 f56">
+				<span>
+					YOU STUDY<br>
+					THE<br>
+					GARDEN
+				</span>
+			<p>
+				i was bored<br>
+				i messaged Emilia<br>
+				i went to hers<br>
+				we chatted over gin and tonics for some time<br>
+				she started taking my clothes off<br>
+				i fucked her for a bit<br>
+				i came right away<br>
+				i had fun<br>
+				i got dressed and left
+			<p class="herb 1251 f24">
+				<span>
+					THERE ARE TOO MANY<br>
+					ORCHIDS
+				</span>
+			<p>
+				i got a message from Emilia but i'm not that<br>
+				interested<br>
+				i let her know
+			<p class="herb 2175 h35 bold">
+				<span>
+					<span class=inv>
+						VINES SMOTHER<br>
+						ROOTS
+					</span>
+				</span>
+			<p>
+				i started chatting with Rhianna at a dyke<br>
+				night<br>
+				they kissed me<br>
+				we ended up back at their place<br>
+				we drank wine on the sofa for a while<br>
+				we started making out<br>
+				they went down on me for a while<br>
+				it was pretty good<br>
+				i didn't stay<br>
+				i think this will be a hookup thing
+			<p class="herb f42 bold">
+				<span>
+					<span class=inv>
+						YOU WALK<br>
+						ALONGSIDE<br>
+						HERBS
+					</span>
+				</span>
+			<p class="herb f42">
+				<span>
+					MOSSES SMOTHER<br>
+					HERBS
+				</span>
+			<p>
+				i felt lonely<br>
+				i messaged Rhianna<br>
+				they came to mine<br>
+				i made out with them against the wall
 		</section>
 
 		<section>
