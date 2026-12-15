@@ -126,14 +126,36 @@
 		input:checked + figure img {
 			max-width: 100%;
 		}
+
+		#the-floaty-img {
+			float: right;
+		}
+		#the-floaty-img figure {
+			margin-left: 1em;
+			margin-bottom: 1em;
+		}
+		#the-floaty-img input:checked + figure {
+			margin-left: 0;
+		}
+		@media (max-width: 550px) {
+			#the-floaty-img {
+				float: none;
+			}
+			#the-floaty-img figure {
+				margin-left: 0;
+			}
+			#the-floaty-img img {
+				max-width: 100%;
+			}
+		}
 	</style>
 </head>
 <body>
 	<div class=block-o-text>
 		<h1>KISS GARDEN</h1>
-		<label style=float:right;margin-left:1em;>
+		<label id=the-floaty-img>
 			<input type=checkbox hidden=hidden>
-			<figure>
+			<figure id=the-floaty-one>
 				<img
 					src=printer.jpg
 					alt="the receipt printer mounted on a small wooden plank with a raspberry pi and power brick and power strip, hanging from the ceiling of a tent, printing an endless stream of the same content that you can see on this page"
