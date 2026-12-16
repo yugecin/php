@@ -1,0 +1,1006 @@
+<!DOCTYPE html>
+<html lang=en>
+<head>
+	<meta charset=utf-8>
+	<meta name=viewport content="width=device-width, initial-scale=1.0">
+	<link rel=icon type=image/x-icon href=../favicon.ico>
+	<title>robin's kiss garden receipts</title>
+	<link rel=canonical href=https://robin.basdon.net/kiss-garden><!-- since it's also reachable with / and /index.html -->
+	<link rel=stylesheet href=../s/imagestuff.css type=text/css>
+	<style>
+		html {
+			background: #c1e1bc url('grassandconcrete.jpg'); /*https://paulbourke.net/texturelibrary/displayimage.cgi?grass/grassandconcrete.jpg*/
+			font-family: serif; /*this is default i think, but let's be explicit*/
+		}
+		div.block-o-text {
+			max-width: 80ch;
+			margin: 3em auto;
+			border: 2px solid black;
+			background: #fff;
+			padding: 0 1em;
+		}
+		section {
+			min-width: 20ch;
+			background: #fff;
+			padding: 14px;
+			margin: 20px;
+			box-shadow: 0 0 6px black;
+			position: relative;
+			display: inline-block;
+		}
+		section .tape {
+			position: absolute;
+			top: -15px;
+			left: 50%;
+			height: 30px;
+			width: 120px;
+			margin-left: -60px;
+			background: #fffbdbdd;
+			box-shadow: 1px 1px 2px #0003;
+			transform: rotate(attr(data-rot deg, -2deg));
+			z-index: 99;
+		}
+		@font-face {
+			font-family: ApricotXenC;
+			src: url(Web437_ApricotXenC.woff) format('woff');
+			font-weight: normal;
+			font-style: normal;
+		}
+		@font-face {
+			font-family: MBytePC230CGA-2y;
+			src: url(Web437_MBytePC230_CGA-2y.woff) format('woff');
+			font-weight: normal;
+			font-style: normal;
+		}
+		section p {
+			margin: 0;
+			font-family: ApricotXenC;
+			font-size: 14px;
+			line-height: 1em;
+		}
+		section p.bold {
+			font-weight: bold;
+		}
+		section span.inv {
+			background: black;
+			color: white;
+		}
+		section p.herb {
+			font-family: MBytePC230CGA-2y;
+			font-size: 16px;
+			margin: .08em 0;
+		}
+		section p.herb > span {
+			display: inline-block;
+			transform-origin: top left;
+		}
+		section p.herb.f20 { font-size: 20px }
+		section p.herb.f24 { font-size: 24px }
+		section p.herb.f30 { font-size: 30px }
+		section p.herb.f36 { font-size: 36px }
+		section p.herb.f42 { font-size: 42px }
+		section p.herb.f48 { font-size: 48px }
+		section p.herb.f56 { font-size: 56px }
+		section p.herb.\31 05 > span { transform: scale(1, .5) }
+		section p.herb.\31 125 > span { transform: scale(1, 1.25) }
+		section p.herb.\31 15 > span { transform: scale(1, 1.5) }
+		section p.herb.\31 2 > span { transform: scale(1, 2) }
+		section p.herb.\31 251 > span { transform: scale(1.25, 1) }
+		section p.herb.\31 51 > span { transform: scale(1.5, 1) }
+		section p.herb.\31 5175 > span { transform: scale(1.5, 1.75) }
+		section p.herb.\32 1 > span { transform: scale(2, 1) }
+		section p.herb.\32 751 > span { transform: scale(2.75, 1) }
+		section p.herb.\32 175 > span { transform: scale(2, 1.75) }
+		section p.herb.\33 51 > span { transform: scale(3.5, 1) }
+		/*scaling transform is only visual while the taken space stays the same,
+		so we need to explicitely set the height*/
+		section p.h1 { height: 1em; }
+		section p.h15 { height: 1.5em; }
+		section p.h25 { height: 2.5em; }
+		section p.h3 { height: 3em; }
+		section p.h35 { height: 3.5em; }
+		section p.h4 { height: 4em; }
+		section p.h45 { height: 4.5em; }
+		div.img {
+			text-align: center;
+			margin: 3em 0;
+		}
+		label {
+			cursor: pointer;
+		}
+		label {
+			display: inline-block;
+		}
+		figure {
+			display: inline-block;
+			margin: 0;
+		}
+		figcaption {
+			margin: 0 auto;
+			background: #eee;
+			max-width: 80ch;
+			padding: 2px 4px;
+			border: 2px solid black;
+		}
+		img {
+			border: 2px solid black;
+		}
+		input + figure img {
+			max-width: 300px;
+		}
+		input:checked + figure img {
+			max-width: 100%;
+		}
+
+		#the-floaty-img figure {
+			margin-left: 1em;
+			margin-bottom: 1em;
+		}
+		#the-floaty-img input:checked + figure {
+			margin-left: 0;
+		}
+		@media (max-width: 550px) {
+			#the-floaty-img {
+				float: none;
+			}
+			#the-floaty-img figure {
+				margin-left: 0;
+			}
+			#the-floaty-img img {
+				max-width: 100%;
+			}
+		}
+	</style>
+</head>
+<body>
+	<div class=block-o-text>
+		<h1>KISS GARDEN</h1>
+		<label id=the-floaty-img style=float:right>
+			<input type=checkbox hidden=hidden>
+			<figure>
+				<img
+					src=printer.jpg
+					alt="the receipt printer mounted on a small wooden plank with a raspberry pi and power brick and power strip, hanging from the ceiling of a tent, printing an endless stream of the same content that you can see on this page"
+				>
+			</figure>
+		</label>
+		<blockquote cite=https://worldenddisk.com/projects/kiss-garden/>
+			<em>
+				A receipt printer is installed from a high-up place.
+				An endless stream of procedurally generated text slowly descends.
+				The audience is encourage to rip off sections of text to take for themselves.
+			</em>
+		</blockquote>
+		<p style=text-align:right>
+			<a href=https://worldenddisk.com/projects/kiss-garden/ rel=noopener>https://worldenddisk.com/projects/kiss-garden/</a>
+		<p>
+			this was installed at Electromagnetic Field 2026 (<a href=https://emfcamp.org rel=noopener>emfcamp.org</a>),
+			and of course i took some sections home. on this page i digitized them. this is my smut now. i use them as home
+			decoration. extra pictures at the bottom.
+		<p>
+			please allow custom fonts to display for this to show correctly.
+			fonts were sourced from
+			<a href=https://int10h.org/oldschool-pc-fonts/ rel=noopener>https://int10h.org/oldschool-pc-fonts/</a>.
+			the font filenames are kept as-is, so check the css to know which ones they are.
+			i'm not too happy with the fonts, they aren't close enough to the real thing, but it's the best i could find for now.
+		<div style=clear:right></div>
+	</div>
+
+	<div style=display:flex;flex-wrap:wrap;align-items:start;justify-content:center>
+		<section>
+			<div class=tape data-rot=-2></div>
+			<p class="herb 2175 h35 bold">
+				<span>
+					THERE ARE TOO<br>
+					MANY MUSHROOMS
+				</span>
+			<p>
+				i got a message from Emilia<br>
+				i went to hers<br>
+				i was really horny<br>
+				she pushed me up against the wall<br>
+				i got on top of her<br>
+				she fucked me for a bit<br>
+				she came right away<br>
+				it was alright<br>
+				i didn't stay
+			<p class="herb 15175 h35">
+				<span>
+					THERE ARE TOO MANY<br>
+					HERBS
+				</span>
+			<p>
+				i got a message from Taylor<br>
+				i went round to their flat<br>
+				they got on top of me<br>
+				i topped them for a while<br>
+				i had fun<br>
+				i didn't stay
+			<p class="herb 115 h15 f30">
+				<span>
+					YOU EXAMINE A MUSHROOM
+				</span>
+			<p>
+				i matched with Lily on hinge but we never<br>
+				messaged
+			<p class="herb 105 h1 f36 bold">
+				<span>
+					THE MUSHROOM IS<br>
+					OVERWHELMING
+				</span>
+			<p>
+				i met Thea at some club but i never got their<br>
+				number
+			<p class="herb 105 h1 f36 bold">
+				<span>
+					WHY THE<br>
+					MUSHROOMS
+				</span>
+			<p class="herb 151 f42">
+				<span>
+					BUT I<br>
+					DESPISE THE<br>
+					MUSHROOM
+				</span>
+			<p>
+				Taylor messages me but i'm not really<br>
+				interested anymore<br>
+				i ghost them
+			<p class="herb 21 h3 f20 bold">
+				<span>
+					I CANNOT LIVE<br>
+					WITH THE<br>
+					MUSHROOM
+				</span>
+			<p class="herb 115 h3 f20">
+				<span>
+					AND I'M SICK OF THE<br>
+					MUSHROOM
+				</span>
+			<p>
+				i met Kiera at a dyke night but i never got<br>
+				her number
+			<p class="herb 21 f24">
+				<span>
+					I DO NOT NEED<br>
+					THE MUSHROOM
+				</span>
+			<p>
+				Jessica messages me but i'm not really<br>
+				interested anymore<br>
+				i leave her on read
+			<p class="herb 2751 h3 f24">
+				<span>
+					YOU LEAVE<br>
+					THE<br>
+					MUSHROOM
+				</span>
+			<p class="herb 151 f56">
+				<span>
+					YOU STUDY<br>
+					THE<br>
+					GARDEN
+				</span>
+			<p>
+				i was bored<br>
+				i messaged Emilia<br>
+				i went to hers<br>
+				we chatted over gin and tonics for some time<br>
+				she started taking my clothes off<br>
+				i fucked her for a bit<br>
+				i came right away<br>
+				i had fun<br>
+				i got dressed and left
+			<p class="herb 1251 f24">
+				<span>
+					THERE ARE TOO MANY<br>
+					ORCHIDS
+				</span>
+			<p>
+				i got a message from Emilia but i'm not that<br>
+				interested<br>
+				i let her know
+			<p class="herb 2175 h35 bold">
+				<span>
+					<span class=inv>
+						VINES SMOTHER<br>
+						ROOTS
+					</span>
+				</span>
+			<p>
+				i started chatting with Rhianna at a dyke<br>
+				night<br>
+				they kissed me<br>
+				we ended up back at their place<br>
+				we drank wine on the sofa for a while<br>
+				we started making out<br>
+				they went down on me for a while<br>
+				it was pretty good<br>
+				i didn't stay<br>
+				i think this will be a hookup thing
+			<p class="herb f42 bold">
+				<span>
+					<span class=inv>
+						YOU WALK<br>
+						ALONGSIDE<br>
+						HERBS
+					</span>
+				</span>
+			<p class="herb f42">
+				<span>
+					MOSSES SMOTHER<br>
+					HERBS
+				</span>
+			<p>
+				i felt lonely<br>
+				i messaged Rhianna<br>
+				they came to mine<br>
+				i made out with them against the wall
+		</section>
+
+		<section>
+			<div class=tape data-rot=4></div>
+			<p>
+				i met Elizabeth through a friend of a friend<br>
+				we bumped into each other at some club<br>
+				it's fun talking to her<br>
+				we ended up back at her flat<br>
+				we drank gin and tonics and chatted for a<br>
+				while<br>
+				she got on top of me<br>
+				she was teasing me with toys<br>
+				i think she was really into it<br>
+				i fell asleep on her chest<br>
+				i think we might be dating now
+			<p class="herb 1125 h25 f30 bold">
+				<span>
+					YOU STUDY<br>
+					THE GARDEN
+				</span>
+			<p class="herb 2751 f20">
+				<span>
+					TREES CHOKE<br>
+					MUSHROOMS
+				</span>
+			<p>
+				Natalia and i went walking along the thames<br>
+				we have a good time<br>
+				i'm up early tomorrow so we say goodnight<br>
+				i can't tell if they like me as much as i<br>
+				like them
+			<p class="herb f56">
+				<span>
+					YOU<br>
+					CONTINUE<br>
+					EXPLORING<br>
+					THE GARDEN
+				</span>
+			<p class="herb f20">
+				<span>
+					FLOWERS CHOKE<br>
+					FLOWERS
+				</span>
+			<p>
+				Natalia and i went walking around a park<br>
+				they came back to my flat<br>
+				we cooked food together<br>
+				i got on top of them<br>
+				i was teasing them with toys<br>
+				i didn't come but it felt really good<br>
+				they ended up stayed<span style=color:#888>[sic]</span> the night<br>
+				i have feelings for Natalia
+			<p class="herb">
+				<span>
+					YOU STUDY A MUSHROOM
+				</span>
+			<p>
+				i matched with Delilah on feeld but we never<br>
+				messaged
+			<p class="herb 2751 f20 bold">
+				<span>
+					YOU<br>
+					CONSIDER<br>
+					THE FORM OF<br>
+					THE<br>
+					MUSHROOM
+				</span>
+			<p>
+				i met Demi through a friend of a friend<br>
+				we went on a date at a gallery<br>
+				it's fun talking to her<br>
+				i went back to her flat<br>
+				we were both really into each other<br>
+				we started making out<br>
+				we took turns topping each other<br>
+				she seemed to enjoy it<br>
+				i fell asleep on her chest<br>
+				this seems like a friends with benefits<br>
+				situation
+			<p class="herb 2751">
+				<span>
+					<span class=inv>
+						YOU CONSIDER<br>
+						THE FORM OF THE<br>
+						MUSHROOM
+					</span>
+				</span>
+			<p>
+				Elizabeth and i went walking along the thames<br>
+				we ended up back at her flat<br>
+				we cooked food together<br>
+				i got on top of her<br>
+				we gently topped each other<br>
+				i was really into it<br>
+				i got dressed and we cuddled up watching<br>
+				anime<br>
+				i'm not sure about her feelings
+			<p class="herb f20 bold">
+				<span>
+					I DO NOT SEE THE POINT<br>
+					OF THE MUSHROOM
+				</span>
+			<p class="herb bold">
+				<span>
+					YET WILL WE ALLOW THE<br>
+					MUSHROOM TO CONTINUE
+				</span>
+			<p class="herb 12 h4 f20">
+				<span>
+					<span class=inv>
+						BUT WHO LEFT THE<br>
+						MUSHROOM HERE
+					</span>
+				</span>
+			<p>
+				i took Natalia to this new club<br>
+				i enjoyed it a lot<br>
+				they have an early morning tomorrow so we say<br>
+				goodnight<br>
+				i have feelings for Natalia
+			<p class="herb 21 f24">
+				<span>
+					YOU ABANDON THE<br>
+					MUSHROOM
+				</span>
+			<p class="herb 21 f20 bold">
+				<span>
+					YOU MAKE<br>
+					YOUR WAY<br>
+					THROUGH THE<br>
+					GARDEN
+				</span>
+			<p>
+				Natalia video calls me<br>
+				they tell me that it's over<br>
+				i don't know why
+			<p class="herb 21 f20 bold">
+				<span>
+					MOSSES<br>
+					SMOTHER<br>
+					TREES
+				</span>
+			<p>
+				Demi and i got drinks<br>
+				she came back to my flat<br>
+				we cuddled up watching some tv show<br>
+				i got on top of her<br>
+				she topped me hard<br>
+				we made each other come<br>
+				she got dressed and we cuddled up watching<br>
+				anime<br>
+				it's fun seeing her
+			<p class="herb 21 bold">
+				<span>
+					GRASS OVERGROW
+				</span>
+			<p>
+				i met Nia at la camionera but i never got her<br>
+				number
+			<p class="herb 351 f20">
+				<span>
+					YOU MAKE<br>
+					YOUR WAY<br>
+					THROUGH<br>
+					THE<br>
+					GARDEN
+				</span>
+			<p class="herb 2751 f20">
+				<span>
+					THERE ARE<br>
+					TOO MANY<br>
+					TREES
+				</span>
+			<p>
+				i met Nancy at some bar but i never got her<br>
+				number
+			<p class="herb 21 f20">
+				<span>
+					YOU STUDY A<br>
+					VINE
+				</span>
+			<p>
+				Demi and i went to a gig<br>
+				we say goodbye afterwards<br>
+				i like her
+			<p class="herb f56">
+				<span>
+					YOU<br>
+					CONSIDER<br>
+					THE FORM OF<br>
+					THE VINE
+				</span>
+			<p>
+				i got a hinge notification<br>
+				i started talking to Sofia<br>
+				she seems nice<br>
+				she came back to my flat<br>
+				we sat watching anime for a bit<br>
+				we held each other against the wall<br>
+				we started making out<br>
+				i fucked her for a bit<br>
+				i think she got more out of it than i did<br>
+				she got dressed and left<br>
+				i think this will be a hookup thing
+			<p class="herb 1125 h25 f20 bold">
+				<span>
+					WHY IS THE VINE STILL<br>
+					HERE
+				</span>
+			<p>
+				Elizabeth took me out to someone's house<br>
+				we ended up back at my place<br>
+				we cuddled up watching a terrible horror film<br>
+				we started fucking<br>
+				i topper her hard<br>
+				it was really good<br>
+				she got dressed and we cuddled up watching an<br>
+				old film<br>
+				i can't tell if she likes me as much as i<br>
+				like her
+			<p class="herb 151 f30">
+				<span>
+					THE VINE WILL<br>
+					OUTLIVE THE<br>
+					FLOWER
+				</span>
+			<p class="herb 1251 bold">
+				<span>
+					<span class=inv>
+						AND SO MANY VINES
+					</span>
+				</span>
+			<p>
+				i took Elizabeth to la camionera<br>
+				she came back to my place<br>
+				we cooked food together<br>
+				we started making out<br>
+				she topped me hard<br>
+				i was really into it<br>
+				she fell asleep on my chest<br>
+				i have feelings for her
+			<p class="herb 151 bold">
+				<span>
+					YOU WALK AWAY FROM THE<br>
+					VINE
+				</span>
+			<p class="herb 1251 f36 bold">
+				<span>
+					<span class=inv>
+						YOU MAKE YOUR<br>
+						WAY THROUGH THE<br>
+						GARDEN
+					</span>
+				</span>
+			<p>
+				i was bored<br>
+				i messaged Sofia<br>
+				i went to hers<br>
+				we chatted over gin and tonics for some time<br>
+				i was really horny<br>
+				i got on top of her<br>
+				i fucked her for a bit<br>
+				i think she got more out of it than i did<br>
+				i didn't stay
+			<p class="herb 351 bold">
+				<span>
+					<span class=inv>
+						YOU SIT BY<br>
+						A SHRUB
+					</span>
+				</span>
+			<p>
+				i took Elizabeth out to the cinema<br>
+				i think she really enjoyed it<br>
+				we go our separate ways after<br>
+				i'm not sure about her feelings
+			<p class="herb 115 h3 f20 bold">
+				<span>
+					THE SHRUB IS<br>
+					OVERGROWING
+				</span>
+			<p>
+				Elizabeth took me out to some bar<br>
+				we ended up back at my flat<br>
+				we drank gin and tonics and chatted for a<br>
+				while<br>
+				she got on top of me<br>
+				she topped me hard<br>
+				it was really good<br>
+				she got dressed and we cuddled up watching a<br>
+				terrible horror film<br>
+				i have feelings for Elizabeth
+			<p class="herb 2751 f24 bold">
+				<span>
+					WHAT IS THE<br>
+					POINT OF<br>
+					THE SHRUB
+				</span>
+			<p class="herb 115 h15 f24">
+				<span>
+					BUT I HATE THE SHRUB
+				</span>
+			<p class="herb 1251 f48">
+				<span>
+					AND THE<br>
+					SHRUB,<br>
+					SHRUBS,<br>
+					SHRUBS
+				</span>
+			<p>
+				Elizabeth and i went walking along the thames<br>
+				we have a good time<br>
+				i'm up early tomorrow so we say goodnight<br>
+				i can't tell if she likes me as much as i<br>
+				like her
+			<p class="herb 21 f24 bold">
+				<span>
+					YOU LEAVE<br>
+					THE SHRUB
+				</span>
+			<p class="herb 21 f20 bold">
+				<span>
+					<span class=inv>
+						YOU MOVE<br>
+						WITH HERBS
+					</span>
+				</span>
+			<p>
+				i took Elizabeth out to a gallery<br>
+				we ended up back at her flat<br>
+				we chatted for a while about our weeks<br>
+				she got on top of me<br>
+				i gently topped her<br>
+				i was really into it<br>
+				i fell asleep on her chest<br>
+				i want to spend more time with Elizabeth
+			<p class="herb 1251 f36">
+				<span>
+					THERE ARE TOO<br>
+					MANY FLOWERS
+				</span>
+			<p>
+				Demo and i went to a gallery<br>
+				we say goodbye afterwards<br>
+				i like Demi
+			<p class="herb 115 h15 f30">
+				<span>
+					SO MANY BUSHES
+				</span>
+			<p>
+				i got a message from Sofia<br>
+				she came to mine<br>
+				she seemed really into me<br>
+				i took her shirt off<br>
+				i fucked her for a bit<br>
+				i had fun<br>
+				she didn't stay
+			<p class="herb 115 h3 f24">
+				<span>
+					YOU MOVE WITH<br>
+					VINES
+				</span>
+			<p class="herb 1251 f48 bold">
+				<span>
+					GRASS LINE<br>
+					YOUR PATH
+				</span>
+			<p>
+				Demi and i went to a gig<br>
+				we went back to her flat<br>
+				we chatted for a while about our weeks<br>
+				i got on top of her<br>
+				i ate her out for some time<br>
+				it was really good<br>
+				i got dressed and we cuddled up watching<br>
+				something torrented<br>
+				it's fun seeing Demi
+			<p class="herb 151 f36 bold">
+				<span>
+					YOU SETTLE<br>
+					BY A HERB
+				</span>
+			<p>
+				i took Elizabeth to some house party<br>
+				we ended up back at my place<br>
+				we cooked food together<br>
+				i got on top of her<br>
+				she topped me hard<br>
+				she didn't come but i think she enjoyed it<br>
+				she fell asleep on my chest<br>
+				i can't tell if she likes me as much as i<br>
+				like her
+			<p class="herb 1251 f48 bold">
+				<span>
+					THE HERB IS<br>
+					TOO LARGE
+				</span>
+			<p>
+				i took Elizabeth to someone's house<br>
+				i went back to her place<br>
+				we cuddled up watching netflix<br>
+				we started making out<br>
+				i ate her out for some time<br>
+				we both came together<br>
+				i ended up staying the night<br>
+				i can't tell if she likes me as much as i<br>
+				like her
+			<p class="herb 21 f20 bold">
+				<span>
+					THE HERB<br>
+					WANTS TO<br>
+					LIVE
+				</span>
+			<p>
+				i met Erin at some club but i never got their<br>
+				number
+			<p class="herb 21 f20 bold">
+				<span>
+					WHAT IS THE<br>
+					HERB FOR
+				</span>
+			<p class="herb 21 f20">
+				<span>
+					AND THE HERB IS<br>
+					HERE
+				</span>
+			<p class="herb 1125 f56" style=height:3.75em>
+				<span>
+					YET WHY IS<br>
+					THE HERB<br>
+					HERE
+				</span>
+			<p>
+				Demi and i got drinks<br>
+				we went back to my flat<br>
+				we cooked food together<br>
+				we started making out<br>
+				i ate her out for some time<br>
+				it was really good<br>
+				she got dressed and we cuddled up watching<br>
+				some tv show<br>
+				it's fun seeing Demi
+			<p class="herb f24 bold">
+				<span>
+					WHAT IS THE<br>
+					POINT OF THE<br>
+					HERB
+				</span>
+			<p class="herb 2751 f20 bold">
+				<span>
+					BUT WHAT IS<br>
+					THE HERB<br>
+					FOR
+				</span>
+			<p class="herb f30">
+				<span>
+					AND WHO LEFT THE HERB<br>
+					HERE
+				</span>
+			<p>
+				Demi tells me she doesn't want to fuck<br>
+				anymore<br>
+				this sucks
+			<p class="herb 12 h4 f36">
+				<span>
+					YOU MOVE ON<br>
+					FROM THE HERB
+				</span>
+			<p class="herb">
+				<span>
+					YOU MOVE WITH MOSSES
+				</span>
+			<p>
+				Elizabeth and i went walking along the canals<br>
+				she came back to my flat<br>
+				we cooked food together<br>
+				we started making out<br>
+				i was teasing her with toys<br>
+				i was really into it<br>
+				she got dressed and we cuddled up watching<br>
+				anime<br>
+				i can't tell if she likes me as much as i<br>
+				like her
+			<p class="herb 21 bold">
+				<span>
+					<span class=inv>
+						MOSSES OVERGROW
+					</span>
+				</span>
+			<p>
+				Sofia messages me but i'm not really<br>
+				interested anymore<br>
+				i let her know
+			<p class="herb 151 f24 bold">
+				<span>
+					MOSSES<br>
+					CHOKE<br>
+					SHRUBS
+				</span>
+			<p>
+				i'm just not feeling it with Elizabeth<br>
+				anymore<br>
+				i video call her<br>
+				she doesn't take it well
+			<p class="herb">
+				<span>
+					FLOWERS OVERGROW
+				</span>
+			<p>
+				i met someone at a dyke night<br>
+				she said her name was Jessicca<br>
+				we kissed<br>
+				she came back to my flat<br>
+				i took her shirt off<br>
+				she topped me for a while<br>
+				i came right away<br>
+				it was alright<br>
+				she got dressed and left<br>
+				this is just a hookup
+		</section>
+
+		<section>
+			<div class=tape data-rot=2></div>
+			<p class="herb 21 f20">
+				<span>
+					YOU CONTINUE<br>
+					EXPLORING THE<br>
+					GARDEN
+				</span>
+			<p>
+			<p class="herb 21 f36">
+				<span>
+					TREES<br>
+					OVERGROW
+				</span>
+			<p>
+				i matched with Bonnie on bumble but we never<br>
+				messaged
+			<p class="herb 21 bold">
+				<span>
+					SO MANY<br>
+					MUSHROOMS
+				</span>
+			<p>
+				i matched with Alana on feeld but we never<br>
+				messaged
+			<p class="herb 115 h15">
+				<span>
+					SHRUBS OVERGROW
+				</span>
+			<p>
+				i got a message from Michaela<br>
+				i went to hers<br>
+				we chatted over gin and tonics for some time<br>
+				i wanted to fuck her so bad<br>
+				she started taking my clothes off<br>
+				i fucked her for a bit<br>
+				i think i got more out of it than she did<br>
+				i didn't stay
+			<p class="herb 2751 f24 bold">
+				<span>
+					YOU<br>
+					EXAMINE A<br>
+					SHRUB
+				</span>
+			<p>
+				i felt lonely<br>
+				i messaged Michaela<br>
+				i went to hers<br>
+				we sat watching something torrented for a bit<br>
+				i got on top of her<br>
+				i fucked her for a bit<br>
+				we both came eventually<br>
+				i think i got more out of it than she did<br>
+				i didn't stay
+			<p class="herb 115 h45 f36">
+				<span>
+					THE SHRUB IS<br>
+					STRANGLING A<br>
+					VINE
+				</span>
+			<p>
+				i asked Michaela if she wanted to meet up but<br>
+				i don't get a response<br>
+				i think we're done hooking up
+			<p class="herb 2751 f20 bold">
+				<span>
+					THE SHRUB<br>
+					DESIRES A<br>
+					FLOWER
+				</span>
+			<p class="herb 1125 h25 f24">
+				<span>
+					YET WHAT IS THE POINT<br>
+					OF THE SHRUB
+				</span>
+			<p>
+				i danced with Natalia at la camionera<br>
+				i kissed them<br>
+				i went back to their place<br>
+				we cooked food together<br>
+				they got on top of me<br>
+				we took turns going down on each other<br>
+				i was really into it<br>
+				i fell asleep on their chest<br>
+				i think we like each other
+			<p class="herb 15175 h35">
+				<span>
+					WHAT IS THE POINT OF<br>
+					THE SHRUB
+				</span>
+			<p>
+				Natalia took me out to some house party<br>
+				i enjoyed it a lot<br>
+				we call it a night there<br>
+				i'm not sure about their feelings
+			<p class="herb 21 f30 bold">
+				<span>
+					YOU LEAVE<br>
+					THE SHRUB
+				</span>
+		</section>
+	</div>
+
+	<div class=block-o-text>
+		<p>
+			extra pictures. click to enlarge.
+	</div>
+
+	<div class=img>
+		<label>
+			<input type=checkbox hidden=hidden>
+			<figure>
+				<img
+					src=reading.jpg
+					alt="a stranger and a friend and me, reading some pages while the endless stream of output comes down in the background, descending onto a pile of paper"
+				>
+				<figcaption>a stranger and a friend and me, being enchanted by the receipts</figcaption>
+			</figure>
+		</label>
+	</div>
+	<div class=img>
+		<label>
+			<input type=checkbox hidden=hidden>
+			<figure>
+				<img
+					src=projectsheet.jpg
+					alt="explanation sheet next to the art installation, with text: A generative receipt printer installation of dyke sex and ennui. A dyke falls in and out of endless half-hearted relationships, as someone explores a garden stranging itself. Take what you want and leave."
+				>
+				<figcaption>explanation sheet</figcaption>
+			</figure>
+		</label>
+	</div>
+	<div class=img>
+		<label>
+			<input type=checkbox hidden=hidden>
+			<figure>
+				<img
+					src=deco.jpg
+					alt="a ripped off section hanging on a display cabinet"
+				>
+				<figcaption>i was serious when i said i use it as home decoration</figcaption>
+			</figure>
+		</label>
+	</div>
+</body>
+</html>
