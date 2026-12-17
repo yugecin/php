@@ -164,9 +164,26 @@
 	</div>
 
 	<section id=kiss-garden-promo style=background:#fff>
-		<span style=background:#000;color:#fff;font-family:monospace,monospace>
-			&nbsp;YOU CONSIDER THE FORM OF THE MUSHROOM&nbsp;<!--
-		--></span>
+		<span
+			style=background:#000;color:#fff;font-family:monospace,monospace;cursor:pointer
+			onclick=randomize_kiss_garden()
+			id=kiss_garden_promo_text
+		>
+			YOU CONSIDER THE FORM OF THE MUSHROOM
+		</span>
+		<script>
+			function randomize_kiss_garden(e) {
+				kiss_garden_promo_text.innerText = [
+					'YOU CONSIDER THE FORM OF THE MUSHROOM',
+					'BUT WHAT IS THE HERB FOR',
+					'YET WHY IS THE HERB HERE',
+					'WHAT IS THE POINT OF THE SHRUB',
+					'BUT WHO LEFT THE MUSHROOM HERE',
+					'THE SHRUB DESIRES A FLOWER',
+				][Math.floor(Math.random() * 6)]
+			}
+			randomize_kiss_garden()
+		</script>
 		<a href=/kiss-garden>/kiss-garden</a>
 	</section>
 
